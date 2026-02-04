@@ -8,10 +8,7 @@ import {
   Briefcase,
   Layers,
   MoreVertical,
-  CheckCircle2,
-  Clock
 } from "lucide-react"
-import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { 
@@ -37,7 +34,7 @@ import { Textarea } from "@/components/ui/textarea"
 
 export default function TimeTrackingPage() {
   return (
-    <div className="p-8 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    <div className="p-8 space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-200">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="space-y-1">
           <h1 className="text-3xl font-bold text-white tracking-tight">Registro de Tiempo</h1>
