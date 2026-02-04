@@ -2,14 +2,14 @@
 
 import * as React from "react"
 import { 
-  Play, 
-  Square, 
+  Plus, 
   History, 
   Calendar, 
   Briefcase,
   Layers,
   MoreVertical,
-  CheckCircle2
+  CheckCircle2,
+  Clock
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -23,104 +23,115 @@ import {
 } from "@/components/ui/select"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { Label } from "@/components/ui/label"
+import { Textarea } from "@/components/ui/textarea"
 
 export default function TimeTrackingPage() {
-  const [isRunning, setIsRunning] = React.useState(false)
-  const [time, setTime] = React.useState(0)
-  
-  React.useEffect(() => {
-    let interval: NodeJS.Timeout
-    if (isRunning) {
-      interval = setInterval(() => {
-        setTime((prevTime) => prevTime + 1)
-      }, 1000)
-    }
-    return () => clearInterval(interval)
-  }, [isRunning])
-
-  const formatTime = (seconds: number) => {
-    const hrs = Math.floor(seconds / 3600)
-    const mins = Math.floor((seconds % 3600) / 60)
-    const secs = seconds % 60
-    return `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`
-  }
-
   return (
     <div className="p-8 space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="space-y-1">
-        <h1 className="text-3xl font-bold text-white tracking-tight">Registro de Tiempo</h1>
-        <p className="text-slate-400">Capture cada minuto de su asesoría para una facturación precisa.</p>
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div className="space-y-1">
+          <h1 className="text-3xl font-bold text-white tracking-tight">Registro de Tiempo</h1>
+          <p className="text-slate-400">Registre manualmente sus horas de asesoría y gestión.</p>
+        </div>
+
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl px-6 gap-2 h-11">
+              <Plus className="w-5 h-5" />
+              Nueva Entrada
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="bg-slate-900 border-white/10 text-white max-w-lg">
+            <DialogHeader>
+              <DialogTitle className="text-xl font-bold">Registrar Horas</DialogTitle>
+              <DialogDescription className="text-slate-400">
+                Ingrese el detalle de la actividad realizada para su posterior facturación.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-6 py-4">
+              <div className="space-y-2">
+                <Label htmlFor="description">Descripción de la Tarea</Label>
+                <Textarea 
+                  id="description" 
+                  placeholder="Ej: Análisis de balances trimestrales..." 
+                  className="bg-slate-800 border-white/10 min-h-[100px]"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label>Proyecto / Cliente</Label>
+                  <Select>
+                    <SelectTrigger className="bg-slate-800 border-white/10">
+                      <SelectValue placeholder="Seleccionar" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-slate-800 border-white/10">
+                      <SelectItem value="p1">Inversiones Los Andes</SelectItem>
+                      <SelectItem value="p2">TecnoGlobal S.A.</SelectItem>
+                      <SelectItem value="p3">Asesoría Legal SpA</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label>Tipo de Tarea</Label>
+                  <Select>
+                    <SelectTrigger className="bg-slate-800 border-white/10">
+                      <SelectValue placeholder="Seleccionar" />
+                    </SelectTrigger>
+                    <SelectContent className="bg-slate-800 border-white/10">
+                      <SelectItem value="t1">Análisis Tributario</SelectItem>
+                      <SelectItem value="t2">Reunión Cliente</SelectItem>
+                      <SelectItem value="t3">Redacción Informe</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="date">Fecha</Label>
+                  <Input 
+                    id="date" 
+                    type="date" 
+                    defaultValue={new Date().toISOString().split('T')[0]}
+                    className="bg-slate-800 border-white/10" 
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="hours">Horas (Decimal)</Label>
+                  <Input 
+                    id="hours" 
+                    type="number" 
+                    step="0.25" 
+                    placeholder="Ej: 2.5" 
+                    className="bg-slate-800 border-white/10" 
+                  />
+                </div>
+              </div>
+            </div>
+            <DialogFooter>
+              <Button variant="ghost" className="text-slate-400 hover:bg-white/5">Cancelar</Button>
+              <Button className="bg-primary text-primary-foreground hover:bg-primary/90 px-8">Guardar Registro</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </div>
 
-      {/* Main Timer Bar */}
-      <Card className="bg-slate-800 border-white/10 shadow-xl overflow-hidden">
-        <CardContent className="p-6">
-          <div className="flex flex-col lg:flex-row items-center gap-6">
-            <div className="flex-1 w-full space-y-4">
-              <Input 
-                placeholder="¿En qué estás trabajando?" 
-                className="bg-slate-900 border-white/5 h-12 text-lg focus-visible:ring-primary"
-              />
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="flex items-center gap-2 px-3 py-2 bg-slate-900/50 rounded-lg border border-white/5">
-                  <Briefcase size={18} className="text-primary" />
-                  <Select>
-                    <SelectTrigger className="border-0 bg-transparent focus:ring-0 h-8 p-0">
-                      <SelectValue placeholder="Seleccionar Proyecto" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-slate-800 border-white/10">
-                      <SelectItem value="p1">Revisión Tributaria 2024</SelectItem>
-                      <SelectItem value="p2">Asesoría Legal SpA</SelectItem>
-                      <SelectItem value="p3">Auditoría Externa</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div className="flex items-center gap-2 px-3 py-2 bg-slate-900/50 rounded-lg border border-white/5">
-                  <Layers size={18} className="text-accent" />
-                  <Select>
-                    <SelectTrigger className="border-0 bg-transparent focus:ring-0 h-8 p-0">
-                      <SelectValue placeholder="Tipo de Tarea" />
-                    </SelectTrigger>
-                    <SelectContent className="bg-slate-800 border-white/10">
-                      <SelectItem value="t1">Análisis de Documentos</SelectItem>
-                      <SelectItem value="t2">Reunión con Cliente</SelectItem>
-                      <SelectItem value="t3">Elaboración de Informes</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-8 w-full lg:w-auto justify-between lg:justify-start lg:pl-8 lg:border-l border-white/5">
-              <div className="text-center">
-                <div className={cn("text-4xl font-mono font-bold transition-all", isRunning ? "text-primary animate-pulse" : "text-slate-500")}>
-                  {formatTime(time)}
-                </div>
-                <p className="text-[10px] uppercase tracking-widest text-slate-500 font-bold mt-1">Tiempo Transcurrido</p>
-              </div>
-              <Button 
-                onClick={() => setIsRunning(!isRunning)}
-                className={cn(
-                  "w-16 h-16 rounded-full shadow-lg transition-all duration-300",
-                  isRunning 
-                    ? "bg-red-500 hover:bg-red-600 text-white shadow-red-500/20" 
-                    : "bg-primary hover:bg-primary/90 text-primary-foreground shadow-primary/20"
-                )}
-              >
-                {isRunning ? <Square fill="currentColor" size={24} /> : <Play fill="currentColor" size={24} />}
-              </Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Weekly Stats */}
+        {/* Weekly Stats Summary */}
         <Card className="bg-slate-800/30 border-white/5">
           <CardHeader>
             <CardTitle className="text-lg font-bold text-white flex items-center gap-2">
               <History className="w-5 h-5 text-primary" />
-              Esta Semana
+              Resumen Semanal
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -156,24 +167,25 @@ export default function TimeTrackingPage() {
 
         {/* Logged Times List */}
         <Card className="lg:col-span-2 bg-slate-800/30 border-white/5">
-          <CardHeader className="flex flex-row items-center justify-between">
+          <CardHeader className="flex flex-row items-center justify-between border-b border-white/5 bg-white/5 py-4">
             <CardTitle className="text-lg font-bold text-white flex items-center gap-2">
               <Calendar className="w-5 h-5 text-accent" />
-              Entradas de Hoy
+              Entradas Recientes
             </CardTitle>
-            <Button variant="ghost" size="sm" className="text-xs text-slate-500 hover:text-white">Ver Historial Completo</Button>
+            <Button variant="ghost" size="sm" className="text-xs text-slate-500 hover:text-white">Ver Historial</Button>
           </CardHeader>
           <CardContent className="p-0">
             <div className="divide-y divide-white/5">
               {[
-                { project: 'Inversiones Los Andes', task: 'Análisis de balances 2023', time: '09:00 - 11:30', duration: '2.5h' },
-                { project: 'TecnoGlobal S.A.', task: 'Reunión planificacion tributaria', time: '12:00 - 13:00', duration: '1.0h' },
-                { project: 'Asesoría Legal SpA', task: 'Redacción de informes legales', time: '14:30 - 16:30', duration: '2.0h' },
+                { project: 'Inversiones Los Andes', task: 'Análisis de balances 2023', date: 'Hoy', duration: '2.5h', type: 'Análisis' },
+                { project: 'TecnoGlobal S.A.', task: 'Reunión planificación tributaria', date: 'Hoy', duration: '1.0h', type: 'Reunión' },
+                { project: 'Asesoría Legal SpA', task: 'Redacción de informes legales', date: 'Ayer', duration: '2.0h', type: 'Informe' },
+                { project: 'Inversiones Los Andes', task: 'Revisión reparos SII', date: 'Ayer', duration: '4.5h', type: 'Análisis' },
               ].map((log, idx) => (
                 <div key={idx} className="p-4 flex items-center justify-between hover:bg-white/5 transition-colors group">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-slate-700/50 flex items-center justify-center text-green-400">
-                      <CheckCircle2 size={20} />
+                  <div className="flex items-center gap-4 text-left">
+                    <div className="w-10 h-10 rounded-xl bg-slate-700/50 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                      {log.type === 'Reunión' ? <Briefcase size={18} /> : <Layers size={18} />}
                     </div>
                     <div>
                       <p className="text-sm font-bold text-white">{log.project}</p>
@@ -182,8 +194,8 @@ export default function TimeTrackingPage() {
                   </div>
                   <div className="flex items-center gap-6">
                     <div className="text-right">
-                      <p className="text-sm font-medium text-slate-200">{log.duration}</p>
-                      <p className="text-xs text-slate-500">{log.time}</p>
+                      <p className="text-sm font-bold text-primary">{log.duration}</p>
+                      <p className="text-[10px] uppercase tracking-wider text-slate-500">{log.date}</p>
                     </div>
                     <Button size="icon" variant="ghost" className="h-8 w-8 text-slate-500 hover:text-white">
                       <MoreVertical size={16} />
