@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "Professional office setting with financial charts",
+      "imageUrl": "https://images.unsplash.com/photo-1762319007311-31597c44aad8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8b2ZmaWNlJTIwZmluYW5jZXxlbnwwfHx8fDE3NzAyMzE2MjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "office finance"
+    },
+    {
+      "id": "feature1",
+      "description": "Digital clock or time tracking interface",
+      "imageUrl": "https://images.unsplash.com/photo-1586473219010-2ffc57b0d282?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0aW1lJTIwbWFuYWdlbWVudHxlbnwwfHx8fDE3NzAyMTkzMjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "time management"
+    },
+    {
+      "id": "feature2",
+      "description": "People collaborating on tax documents",
+      "imageUrl": "https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMGNvbGxhYm9yYXRpb258ZW58MHx8fHwxNzcwMTQ3MDU0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "business collaboration"
+    },
+    {
+      "id": "feature3",
+      "description": "Secure digital vault or lock icon",
+      "imageUrl": "https://images.unsplash.com/photo-1548092372-0d1bd40894a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXRhJTIwc2VjdXJpdHl8ZW58MHx8fHwxNzcwMjE0MDY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data security"
+    }
+  ]
 }
