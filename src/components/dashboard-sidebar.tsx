@@ -22,9 +22,9 @@ import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import {
   Tooltip,
-  TooltipContent,
   TooltipProvider,
   TooltipTrigger,
+  TooltipContent
 } from "@/components/ui/tooltip"
 
 interface NavItem {
@@ -48,7 +48,7 @@ export function DashboardSidebar() {
   return (
     <aside
       className={cn(
-        "relative flex flex-col h-screen bg-sidebar border-r border-sidebar-border transition-all duration-300 ease-in-out z-40",
+        "relative flex flex-col h-screen bg-sidebar border-r border-sidebar-border transition-all duration-150 ease-out z-40",
         isCollapsed ? "w-20" : "w-64"
       )}
     >
@@ -58,7 +58,7 @@ export function DashboardSidebar() {
           <BarChart3 className="w-6 h-6" />
         </div>
         {!isCollapsed && (
-          <span className="text-xl font-bold tracking-tight text-white animate-in fade-in duration-500">
+          <span className="text-xl font-bold tracking-tight text-white animate-in fade-in duration-100">
             TaxTime <span className="text-primary">Pro</span>
           </span>
         )}
@@ -83,7 +83,7 @@ export function DashboardSidebar() {
                   <Link href={item.href}>
                     <div
                       className={cn(
-                        "flex items-center h-12 rounded-xl transition-all duration-200 group relative",
+                        "flex items-center h-12 rounded-xl transition-all duration-100 group relative",
                         isCollapsed ? "justify-center" : "px-4 gap-4",
                         isActive 
                           ? "bg-primary/10 text-primary border-l-4 border-primary" 
@@ -117,7 +117,7 @@ export function DashboardSidebar() {
             <UserCircle size={28} />
           </div>
           {!isCollapsed && (
-            <div className="flex-1 overflow-hidden animate-in fade-in duration-300">
+            <div className="flex-1 overflow-hidden animate-in fade-in duration-100">
               <p className="text-sm font-bold text-white truncate">Consultor Senior</p>
               <p className="text-xs text-slate-500 truncate">admin@taxtime.pro</p>
             </div>
