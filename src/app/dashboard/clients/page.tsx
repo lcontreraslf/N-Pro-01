@@ -34,6 +34,7 @@ import {
   DialogFooter
 } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
+import { CurrentDatePill } from "@/components/current-date-pill"
 
 interface Client {
   id: string
@@ -75,10 +76,13 @@ export default function ClientsPage() {
     <div className="p-8 space-y-8 animate-in fade-in duration-100">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="space-y-1">
-          <h1 className="text-3xl font-bold text-white tracking-tight">CRM de Clientes</h1>
+          <h1 className="text-3xl font-bold text-foreground tracking-tight">CRM de Clientes</h1>
           <p className="text-slate-400">Gestione la información tributaria y corporativa de sus mandantes.</p>
         </div>
-        
+        <CurrentDatePill />
+      </div>
+
+      <div className="flex justify-end">
         <Dialog>
           <DialogTrigger asChild>
             <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl px-6 gap-2 h-11">
@@ -86,7 +90,7 @@ export default function ClientsPage() {
               Nuevo Cliente
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-slate-900 border-white/10 text-white max-w-md">
+          <DialogContent className="bg-slate-900 border-white/10 text-foreground max-w-md">
             <DialogHeader>
               <DialogTitle className="text-xl font-bold">Agregar Nuevo Cliente</DialogTitle>
             </DialogHeader>
@@ -98,9 +102,9 @@ export default function ClientsPage() {
               <div className="space-y-2">
                 <Label htmlFor="rut">RUT de la Empresa</Label>
                 <div className="relative">
-                  <Input 
-                    id="rut" 
-                    placeholder="12.345.678-9" 
+                  <Input
+                    id="rut"
+                    placeholder="12.345.678-9"
                     value={rutValue}
                     onChange={handleRutChange}
                     className={cn(
@@ -114,7 +118,9 @@ export default function ClientsPage() {
                     {isRutValid === false && <AlertCircle className="w-5 h-5 text-red-500" />}
                   </div>
                 </div>
-                {isRutValid === false && <p className="text-xs text-red-400 mt-1">RUT inválido. Verifique el dígito verificador.</p>}
+                {isRutValid === false && (
+                  <p className="text-xs text-red-400 mt-1">RUT inválido. Verifique el dígito verificador.</p>
+                )}
               </div>
               <div className="space-y-2">
                 <Label htmlFor="industry">Industria / Giro</Label>
@@ -123,7 +129,9 @@ export default function ClientsPage() {
             </div>
             <DialogFooter>
               <Button variant="ghost" className="text-slate-400 hover:bg-white/5">Cancelar</Button>
-              <Button disabled={!isRutValid} className="bg-primary text-primary-foreground hover:bg-primary/90 px-8">Guardar Cliente</Button>
+              <Button disabled={!isRutValid} className="bg-primary text-primary-foreground hover:bg-primary/90 px-8">
+                Guardar Cliente
+              </Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -132,7 +140,7 @@ export default function ClientsPage() {
       <Card className="bg-slate-800/30 border-white/5 overflow-hidden">
         <CardHeader className="bg-white/5 px-6 py-4">
           <div className="flex flex-col md:flex-row gap-4 justify-between items-center">
-            <CardTitle className="text-lg font-bold text-white">Listado de Mandantes</CardTitle>
+            <CardTitle className="text-lg font-bold text-foreground">Listado de Mandantes</CardTitle>
             <div className="relative w-full md:w-80">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
               <Input 
@@ -159,7 +167,7 @@ export default function ClientsPage() {
               {filteredClients.map((client) => (
                 <TableRow key={client.id} className="border-white/5 hover:bg-white/5 transition-colors group">
                   <TableCell className="py-4">
-                    <div className="font-medium text-white group-hover:text-primary transition-colors">{client.name}</div>
+                    <div className="font-medium text-foreground group-hover:text-primary transition-colors">{client.name}</div>
                     <div className="text-xs text-slate-500">{client.contact}</div>
                   </TableCell>
                   <TableCell className="text-slate-300 font-mono text-sm">{client.rut}</TableCell>
@@ -177,13 +185,13 @@ export default function ClientsPage() {
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="flex justify-end gap-2">
-                      <Button size="icon" variant="ghost" className="h-8 w-8 text-slate-500 hover:text-white hover:bg-white/5">
+                      <Button size="icon" variant="ghost" className="h-8 w-8 text-slate-500 hover:text-foreground hover:bg-white/5">
                         <FileText size={16} />
                       </Button>
-                      <Button size="icon" variant="ghost" className="h-8 w-8 text-slate-500 hover:text-white hover:bg-white/5">
+                      <Button size="icon" variant="ghost" className="h-8 w-8 text-slate-500 hover:text-foreground hover:bg-white/5">
                         <ExternalLink size={16} />
                       </Button>
-                      <Button size="icon" variant="ghost" className="h-8 w-8 text-slate-500 hover:text-white hover:bg-white/5">
+                      <Button size="icon" variant="ghost" className="h-8 w-8 text-slate-500 hover:text-foreground hover:bg-white/5">
                         <MoreVertical size={16} />
                       </Button>
                     </div>

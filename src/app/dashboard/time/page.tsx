@@ -32,16 +32,20 @@ import {
 } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { CurrentDatePill } from "@/components/current-date-pill"
 
 export default function TimeTrackingPage() {
   return (
     <div className="p-8 space-y-8 animate-in fade-in duration-100">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="space-y-1">
-          <h1 className="text-3xl font-bold text-white tracking-tight">Registro de Tiempo</h1>
+          <h1 className="text-3xl font-bold text-foreground tracking-tight">Registro de Tiempo</h1>
           <p className="text-slate-400">Registre manualmente sus horas de asesoría y gestión.</p>
         </div>
+        <CurrentDatePill />
+      </div>
 
+      <div className="flex justify-end">
         <Dialog>
           <DialogTrigger asChild>
             <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl px-6 gap-2 h-11">
@@ -49,7 +53,7 @@ export default function TimeTrackingPage() {
               Nueva Entrada
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-slate-900 border-white/10 text-white max-w-lg">
+          <DialogContent className="bg-slate-900 border-white/10 text-foreground max-w-lg">
             <DialogHeader>
               <DialogTitle className="text-xl font-bold">Registrar Horas</DialogTitle>
               <DialogDescription className="text-slate-400">
@@ -59,9 +63,9 @@ export default function TimeTrackingPage() {
             <div className="grid gap-6 py-4">
               <div className="space-y-2">
                 <Label htmlFor="description">Descripción de la Tarea</Label>
-                <Textarea 
-                  id="description" 
-                  placeholder="Ej: Análisis de balances trimestrales..." 
+                <Textarea
+                  id="description"
+                  placeholder="Ej: Análisis de balances trimestrales..."
                   className="bg-slate-800 border-white/10 min-h-[100px]"
                 />
               </div>
@@ -96,21 +100,21 @@ export default function TimeTrackingPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="date">Fecha</Label>
-                  <Input 
-                    id="date" 
-                    type="date" 
+                  <Input
+                    id="date"
+                    type="date"
                     defaultValue={new Date().toISOString().split('T')[0]}
-                    className="bg-slate-800 border-white/10" 
+                    className="bg-slate-800 border-white/10"
                   />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="hours">Horas (Decimal)</Label>
-                  <Input 
-                    id="hours" 
-                    type="number" 
-                    step="0.25" 
-                    placeholder="Ej: 2.5" 
-                    className="bg-slate-800 border-white/10" 
+                  <Input
+                    id="hours"
+                    type="number"
+                    step="0.25"
+                    placeholder="Ej: 2.5"
+                    className="bg-slate-800 border-white/10"
                   />
                 </div>
               </div>
@@ -127,7 +131,7 @@ export default function TimeTrackingPage() {
         {/* Weekly Stats Summary */}
         <Card className="bg-slate-800/30 border-white/5">
           <CardHeader>
-            <CardTitle className="text-lg font-bold text-white flex items-center gap-2">
+            <CardTitle className="text-lg font-bold text-foreground flex items-center gap-2">
               <History className="w-5 h-5 text-primary" />
               Resumen Semanal
             </CardTitle>
@@ -135,7 +139,7 @@ export default function TimeTrackingPage() {
           <CardContent className="space-y-6">
             <div className="flex justify-between items-end">
               <div>
-                <p className="text-3xl font-bold text-white">32.8h</p>
+                <p className="text-3xl font-bold text-foreground">32.8h</p>
                 <p className="text-sm text-slate-500">Total acumulado</p>
               </div>
               <Badge className="bg-primary/10 text-primary border-0 rounded-full">Meta: 40h</Badge>
@@ -152,7 +156,7 @@ export default function TimeTrackingPage() {
                 <div key={item.day} className="space-y-1">
                   <div className="flex justify-between text-xs">
                     <span className="text-slate-400">{item.day}</span>
-                    <span className="text-white font-medium">{item.hours}h</span>
+                    <span className="text-foreground font-medium">{item.hours}h</span>
                   </div>
                   <div className="h-1.5 w-full bg-slate-700 rounded-full overflow-hidden">
                     <div className="h-full bg-primary" style={{ width: `${(item.hours/8)*100}%` }} />
@@ -166,11 +170,11 @@ export default function TimeTrackingPage() {
         {/* Logged Times List */}
         <Card className="lg:col-span-2 bg-slate-800/30 border-white/5">
           <CardHeader className="flex flex-row items-center justify-between border-b border-white/5 bg-white/5 py-4">
-            <CardTitle className="text-lg font-bold text-white flex items-center gap-2">
+            <CardTitle className="text-lg font-bold text-foreground flex items-center gap-2">
               <Calendar className="w-5 h-5 text-accent" />
               Entradas Recientes
             </CardTitle>
-            <Button variant="ghost" size="sm" className="text-xs text-slate-500 hover:text-white">Ver Historial</Button>
+            <Button variant="ghost" size="sm" className="text-xs text-slate-500 hover:text-foreground">Ver Historial</Button>
           </CardHeader>
           <CardContent className="p-0">
             <div className="divide-y divide-white/5">
@@ -186,7 +190,7 @@ export default function TimeTrackingPage() {
                       {log.type === 'Reunión' ? <Briefcase size={18} /> : <Layers size={18} />}
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-white">{log.project}</p>
+                      <p className="text-sm font-bold text-foreground">{log.project}</p>
                       <p className="text-xs text-slate-400">{log.task}</p>
                     </div>
                   </div>
@@ -195,7 +199,7 @@ export default function TimeTrackingPage() {
                       <p className="text-sm font-bold text-primary">{log.duration}</p>
                       <p className="text-[10px] uppercase tracking-wider text-slate-500">{log.date}</p>
                     </div>
-                    <Button size="icon" variant="ghost" className="h-8 w-8 text-slate-500 hover:text-white">
+                    <Button size="icon" variant="ghost" className="h-8 w-8 text-slate-500 hover:text-foreground">
                       <MoreVertical size={16} />
                     </Button>
                   </div>

@@ -17,13 +17,17 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
 import { Separator } from "@/components/ui/separator"
+import { CurrentDatePill } from "@/components/current-date-pill"
 
 export default function SettingsPage() {
   return (
     <div className="p-8 space-y-8 animate-in fade-in duration-100">
-      <div className="space-y-1">
-        <h1 className="text-3xl font-bold text-white tracking-tight">Configuración</h1>
-        <p className="text-slate-400">Personalice su entorno de trabajo y gestione las preferencias del sistema.</p>
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div className="space-y-1">
+          <h1 className="text-3xl font-bold text-foreground tracking-tight">Configuración</h1>
+          <p className="text-slate-400">Personalice su entorno de trabajo y gestione las preferencias del sistema.</p>
+        </div>
+        <CurrentDatePill />
       </div>
 
       <Tabs defaultValue="profile" className="space-y-6">
@@ -49,7 +53,7 @@ export default function SettingsPage() {
         <TabsContent value="profile" className="space-y-6">
           <Card className="bg-slate-800/30 border-white/5">
             <CardHeader>
-              <CardTitle className="text-lg text-white font-bold">Información Personal</CardTitle>
+              <CardTitle className="text-lg text-foreground font-bold">Información Personal</CardTitle>
               <CardDescription className="text-slate-400">Actualice su foto y detalles de contacto.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -85,7 +89,7 @@ export default function SettingsPage() {
         <TabsContent value="company" className="space-y-6">
           <Card className="bg-slate-800/30 border-white/5">
             <CardHeader>
-              <CardTitle className="text-lg text-white font-bold">Datos de la Firma</CardTitle>
+              <CardTitle className="text-lg text-foreground font-bold">Datos de la Firma</CardTitle>
               <CardDescription className="text-slate-400">Configuración corporativa para reportes y facturación.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -120,28 +124,28 @@ export default function SettingsPage() {
         <TabsContent value="notifications" className="space-y-6">
           <Card className="bg-slate-800/30 border-white/5">
             <CardHeader>
-              <CardTitle className="text-lg text-white font-bold">Alertas y Notificaciones</CardTitle>
+              <CardTitle className="text-lg text-foreground font-bold">Alertas y Notificaciones</CardTitle>
               <CardDescription className="text-slate-400">Controle qué avisos desea recibir en su correo o aplicación.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-4">
                 <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/5">
                   <div className="space-y-0.5">
-                    <p className="text-sm font-bold text-white">Alertas de Vencimiento</p>
+                    <p className="text-sm font-bold text-foreground">Alertas de Vencimiento</p>
                     <p className="text-xs text-slate-400">Avisar 48 horas antes del plazo de un proyecto.</p>
                   </div>
                   <Switch defaultChecked />
                 </div>
                 <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/5">
                   <div className="space-y-0.5">
-                    <p className="text-sm font-bold text-white">Resumen Semanal</p>
+                    <p className="text-sm font-bold text-foreground">Resumen Semanal</p>
                     <p className="text-xs text-slate-400">Recibir un reporte de horas los días viernes.</p>
                   </div>
                   <Switch defaultChecked />
                 </div>
                 <div className="flex items-center justify-between p-4 bg-white/5 rounded-xl border border-white/5">
                   <div className="space-y-0.5">
-                    <p className="text-sm font-bold text-white">Actividad de Clientes</p>
+                    <p className="text-sm font-bold text-foreground">Actividad de Clientes</p>
                     <p className="text-xs text-slate-400">Notificar cuando un cliente solicita revisión de documentos.</p>
                   </div>
                   <Switch />
@@ -154,22 +158,22 @@ export default function SettingsPage() {
         <TabsContent value="billing" className="space-y-6">
           <Card className="bg-gradient-to-br from-primary/10 to-accent/10 border-white/10">
             <CardHeader>
-              <CardTitle className="text-xl text-white font-bold">Plan Professional</CardTitle>
+              <CardTitle className="text-xl text-foreground font-bold">Plan Professional</CardTitle>
               <CardDescription className="text-slate-300">Su suscripción está activa y se renovará el 15/11/2024.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="bg-black/20 p-4 rounded-xl border border-white/5">
                   <p className="text-xs text-slate-400 uppercase font-bold">Usuarios</p>
-                  <p className="text-xl font-bold text-white">12 / 20</p>
+                  <p className="text-xl font-bold text-foreground">12 / 20</p>
                 </div>
                 <div className="bg-black/20 p-4 rounded-xl border border-white/5">
                   <p className="text-xs text-slate-400 uppercase font-bold">Proyectos</p>
-                  <p className="text-xl font-bold text-white">Ilimitados</p>
+                  <p className="text-xl font-bold text-foreground">Ilimitados</p>
                 </div>
                 <div className="bg-black/20 p-4 rounded-xl border border-white/5">
                   <p className="text-xs text-slate-400 uppercase font-bold">Almacenamiento</p>
-                  <p className="text-xl font-bold text-white">45 GB / 100 GB</p>
+                  <p className="text-xl font-bold text-foreground">45 GB / 100 GB</p>
                 </div>
               </div>
               <Button variant="outline" className="w-full md:w-auto border-white/20 hover:bg-white/5">Gestionar Método de Pago</Button>

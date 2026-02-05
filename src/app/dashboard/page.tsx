@@ -6,21 +6,18 @@ import {
   TrendingUp, 
   CheckCircle2,
   AlertCircle,
-  CalendarDays
 } from "lucide-react"
+import { CurrentDatePill } from "@/components/current-date-pill"
 
 export default function DashboardPage() {
   return (
     <div className="p-8 space-y-8 animate-in fade-in duration-100">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="space-y-1">
-          <h1 className="text-3xl font-bold text-white tracking-tight">Panel de Control</h1>
+          <h1 className="text-3xl font-bold text-foreground tracking-tight">Panel de Control</h1>
           <p className="text-slate-400">Resumen general de actividades y rendimiento.</p>
         </div>
-        <div className="flex items-center gap-3 bg-slate-800/50 border border-white/5 p-2 rounded-xl">
-          <CalendarDays className="text-primary w-5 h-5" />
-          <span className="text-sm font-medium text-slate-200">Octubre 2024</span>
-        </div>
+        <CurrentDatePill />
       </div>
 
       {/* Metrics Grid */}
@@ -31,7 +28,7 @@ export default function DashboardPage() {
             <Clock className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-white">164.5h</div>
+            <div className="text-2xl font-bold text-foreground">164.5h</div>
             <p className="text-xs text-primary flex items-center gap-1 mt-1">
               <TrendingUp className="w-3 h-3" />
               +12% vs mes anterior
@@ -45,7 +42,7 @@ export default function DashboardPage() {
             <Users className="h-4 w-4 text-accent" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-white">42</div>
+            <div className="text-2xl font-bold text-foreground">42</div>
             <p className="text-xs text-slate-500 mt-1">
               3 nuevos este mes
             </p>
@@ -58,7 +55,7 @@ export default function DashboardPage() {
             <CheckCircle2 className="h-4 w-4 text-green-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-white">28</div>
+            <div className="text-2xl font-bold text-foreground">28</div>
             <p className="text-xs text-slate-500 mt-1">
               85% del total
             </p>
@@ -71,7 +68,7 @@ export default function DashboardPage() {
             <AlertCircle className="h-4 w-4 text-orange-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-white">5</div>
+            <div className="text-2xl font-bold text-foreground">5</div>
             <p className="text-xs text-orange-400/80 mt-1">
               Pendientes de revisión
             </p>
@@ -83,7 +80,7 @@ export default function DashboardPage() {
         {/* Recent Activity */}
         <Card className="lg:col-span-2 bg-slate-800/30 border-white/5 overflow-hidden">
           <CardHeader className="border-b border-white/5 bg-white/5">
-            <CardTitle className="text-lg font-bold text-white">Actividad Reciente</CardTitle>
+            <CardTitle className="text-lg font-bold text-foreground">Actividad Reciente</CardTitle>
           </CardHeader>
           <CardContent className="p-0">
             <div className="divide-y divide-white/5">
@@ -94,7 +91,7 @@ export default function DashboardPage() {
                       <Clock size={20} />
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-white">Revisión de IVA - Cliente Exportador</p>
+                      <p className="text-sm font-medium text-foreground">Revisión de IVA - Cliente Exportador</p>
                       <p className="text-xs text-slate-500">Registrado por Juan Pérez • Hace 2 horas</p>
                     </div>
                   </div>
@@ -112,7 +109,7 @@ export default function DashboardPage() {
         <div className="space-y-8">
           <Card className="bg-slate-800/30 border-white/5">
             <CardHeader>
-              <CardTitle className="text-lg font-bold text-white">Accesos Rápidos</CardTitle>
+              <CardTitle className="text-lg font-bold text-foreground">Accesos Rápidos</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <button className="w-full text-left p-3 rounded-xl bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20 transition-all font-medium text-sm">

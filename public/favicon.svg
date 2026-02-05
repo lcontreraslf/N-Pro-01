@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="TaxTime Pro">
+  <rect width="128" height="128" rx="28" fill="#0b1220"/>
+  <path d="M34 78V50h12c12 0 20 7 20 18s-8 10-20 10H34z" fill="#29d17d"/>
+  <path d="M50 69h-5V59h5c6 0 10 2 10 5s-4 5-10 5z" fill="#0b1220"/>
+  <path d="M78 40h16v12H78z" fill="#6d4cff"/>
+  <path d="M78 58h16v30H78z" fill="#6d4cff" opacity="0.85"/>
+</svg>
+

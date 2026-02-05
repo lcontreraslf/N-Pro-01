@@ -36,6 +36,7 @@ import {
 } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { CurrentDatePill } from "@/components/current-date-pill"
 
 const mockProjects = [
   { 
@@ -88,10 +89,13 @@ export default function ProjectsPage() {
     <div className="p-8 space-y-8 animate-in fade-in duration-100">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="space-y-1">
-          <h1 className="text-3xl font-bold text-white tracking-tight text-white">Gestión de Proyectos</h1>
+          <h1 className="text-3xl font-bold text-foreground tracking-tight">Gestión de Proyectos</h1>
           <p className="text-slate-400">Supervise el avance y presupuesto de sus compromisos tributarios.</p>
         </div>
-        
+        <CurrentDatePill />
+      </div>
+
+      <div className="flex justify-end">
         <Dialog>
           <DialogTrigger asChild>
             <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-xl px-6 gap-2 h-11">
@@ -99,7 +103,7 @@ export default function ProjectsPage() {
               Nuevo Proyecto
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-slate-900 border-white/10 text-white max-w-md">
+          <DialogContent className="bg-slate-900 border-white/10 text-foreground max-w-md">
             <DialogHeader>
               <DialogTitle className="text-xl font-bold">Crear Proyecto</DialogTitle>
               <DialogDescription className="text-slate-400">Defina los parámetros básicos del encargo profesional.</DialogDescription>
@@ -115,7 +119,7 @@ export default function ProjectsPage() {
                   <SelectTrigger className="bg-slate-800 border-white/10">
                     <SelectValue placeholder="Seleccione un cliente" />
                   </SelectTrigger>
-                  <SelectContent className="bg-slate-800 border-white/10 text-white">
+                  <SelectContent className="bg-slate-800 border-white/10 text-foreground">
                     <SelectItem value="c1">Inversiones Los Andes SpA</SelectItem>
                     <SelectItem value="c2">TecnoGlobal S.A.</SelectItem>
                   </SelectContent>
@@ -149,7 +153,7 @@ export default function ProjectsPage() {
               </div>
               <div>
                 <p className="text-sm text-slate-400">Total Proyectos</p>
-                <p className="text-2xl font-bold text-white">24</p>
+                <p className="text-2xl font-bold text-foreground">24</p>
               </div>
             </div>
           </CardContent>
@@ -162,7 +166,7 @@ export default function ProjectsPage() {
               </div>
               <div>
                 <p className="text-sm text-slate-400">Eficiencia Promedio</p>
-                <p className="text-2xl font-bold text-white">92%</p>
+                <p className="text-2xl font-bold text-foreground">92%</p>
               </div>
             </div>
           </CardContent>
@@ -175,7 +179,7 @@ export default function ProjectsPage() {
               </div>
               <div>
                 <p className="text-sm text-slate-400">Facturación Proyectada</p>
-                <p className="text-2xl font-bold text-white">$12.4M</p>
+                <p className="text-2xl font-bold text-foreground">$12.4M</p>
               </div>
             </div>
           </CardContent>
@@ -185,7 +189,7 @@ export default function ProjectsPage() {
       <Card className="bg-slate-800/30 border-white/5 overflow-hidden">
         <CardHeader className="bg-white/5 px-6 py-4">
           <div className="flex flex-col md:flex-row gap-4 justify-between items-center">
-            <CardTitle className="text-lg font-bold text-white">Listado de Proyectos</CardTitle>
+            <CardTitle className="text-lg font-bold text-foreground">Listado de Proyectos</CardTitle>
             <div className="relative w-full md:w-80">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
               <Input 
@@ -213,7 +217,7 @@ export default function ProjectsPage() {
               {filteredProjects.map((project) => (
                 <TableRow key={project.id} className="border-white/5 hover:bg-white/5 group transition-colors">
                   <TableCell>
-                    <div className="font-bold text-white">{project.name}</div>
+                    <div className="font-bold text-foreground">{project.name}</div>
                     <div className="text-xs text-slate-500">{project.client}</div>
                   </TableCell>
                   <TableCell>
@@ -251,7 +255,7 @@ export default function ProjectsPage() {
                     </div>
                   </TableCell>
                   <TableCell className="text-right">
-                    <Button size="icon" variant="ghost" className="h-8 w-8 text-slate-500 hover:text-white hover:bg-white/5">
+                    <Button size="icon" variant="ghost" className="h-8 w-8 text-slate-500 hover:text-foreground hover:bg-white/5">
                       <MoreVertical size={16} />
                     </Button>
                   </TableCell>

@@ -2,14 +2,14 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { Link, useLocation } from "react-router-dom"
 import { 
   LayoutDashboard, 
   Clock, 
   Users, 
   Settings, 
   Briefcase, 
+  User,
   ChevronLeft, 
   ChevronRight,
   BarChart3,
@@ -38,12 +38,13 @@ const navItems: NavItem[] = [
   { title: "Control de Tiempo", href: "/dashboard/time", icon: Clock },
   { title: "CRM Clientes", href: "/dashboard/clients", icon: Users },
   { title: "Proyectos", href: "/dashboard/projects", icon: Briefcase },
+  { title: "Usuarios", href: "/dashboard/users", icon: User },
   { title: "Configuración", href: "/dashboard/settings", icon: Settings },
 ]
 
 export function DashboardSidebar() {
   const [isCollapsed, setIsCollapsed] = React.useState(false)
-  const pathname = usePathname()
+  const { pathname } = useLocation()
 
   return (
     <aside
@@ -58,7 +59,7 @@ export function DashboardSidebar() {
           <BarChart3 className="w-6 h-6" />
         </div>
         {!isCollapsed && (
-          <span className="text-xl font-bold tracking-tight text-white animate-in fade-in duration-100">
+          <span className="text-xl font-bold tracking-tight text-foreground animate-in fade-in duration-100">
             TaxTime <span className="text-primary">Pro</span>
           </span>
         )}
@@ -80,14 +81,14 @@ export function DashboardSidebar() {
             return (
               <Tooltip key={item.href}>
                 <TooltipTrigger asChild>
-                  <Link href={item.href}>
+                  <Link to={item.href}>
                     <div
                       className={cn(
                         "flex items-center h-12 rounded-xl transition-all duration-100 group relative",
                         isCollapsed ? "justify-center" : "px-4 gap-4",
                         isActive 
                           ? "bg-primary/10 text-primary border-l-4 border-primary" 
-                          : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-white"
+                          : "text-sidebar-foreground hover:bg-sidebar-accent hover:text-foreground"
                       )}
                     >
                       <item.icon className={cn("w-5 h-5 shrink-0", isActive ? "text-primary" : "group-hover:text-primary transition-colors")} />
@@ -99,7 +100,7 @@ export function DashboardSidebar() {
                   </Link>
                 </TooltipTrigger>
                 {isCollapsed && (
-                  <TooltipContent side="right" className="bg-slate-800 border-white/10 text-white">
+                  <TooltipContent side="right" className="bg-slate-800 border-white/10 text-foreground">
                     {item.title}
                   </TooltipContent>
                 )}
@@ -113,12 +114,12 @@ export function DashboardSidebar() {
       <div className="p-4 space-y-4">
         <Separator className="bg-white/5" />
         <div className={cn("flex items-center gap-3", isCollapsed ? "justify-center" : "px-2")}>
-          <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-white shrink-0">
+          <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-foreground shrink-0">
             <UserCircle size={28} />
           </div>
           {!isCollapsed && (
             <div className="flex-1 overflow-hidden animate-in fade-in duration-100">
-              <p className="text-sm font-bold text-white truncate">Consultor Senior</p>
+              <p className="text-sm font-bold text-foreground truncate">Consultor Senior</p>
               <p className="text-xs text-slate-500 truncate">admin@taxtime.pro</p>
             </div>
           )}

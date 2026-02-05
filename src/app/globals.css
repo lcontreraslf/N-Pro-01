@@ -6,36 +6,38 @@
 @layer base {
   :root {
     --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
+    /* Menos “blanco puro” para lectura cómoda en dark UI */
+    --foreground: 210 24% 92%;
     --card: 222 47% 17%;
-    --card-foreground: 210 40% 98%;
+    --card-foreground: 210 24% 92%;
     --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 142 71% 58%;
+    --popover-foreground: 210 24% 92%;
+    /* Verde menos neón, más “corporativo” */
+    --primary: 142 52% 52%;
     --primary-foreground: 144 100% 10%;
     --secondary: 222 47% 20%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary-foreground: 210 24% 92%;
     --muted: 222 47% 25%;
     --muted-foreground: 215 20% 65%;
     --accent: 244 55% 44%;
-    --accent-foreground: 210 40% 98%;
+    --accent-foreground: 210 24% 92%;
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 210 24% 92%;
     --border: 217 33% 17%;
     --input: 217 33% 20%;
-    --ring: 142 71% 58%;
+    --ring: 142 52% 52%;
     --radius: 0.75rem;
 
     --sidebar-background: 222 47% 11%;
     --sidebar-foreground: 215 20% 65%;
-    --sidebar-primary: 142 71% 58%;
+    --sidebar-primary: 142 52% 52%;
     --sidebar-primary-foreground: 144 100% 10%;
     --sidebar-accent: 222 47% 17%;
-    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-accent-foreground: 210 24% 92%;
     --sidebar-border: 217 33% 17%;
-    --sidebar-ring: 142 71% 58%;
+    --sidebar-ring: 142 52% 52%;
 
-    --chart-1: 142 71% 58%;
+    --chart-1: 142 52% 52%;
     --chart-2: 244 55% 44%;
     --chart-3: 199 89% 48%;
     --chart-4: 280 65% 60%;
